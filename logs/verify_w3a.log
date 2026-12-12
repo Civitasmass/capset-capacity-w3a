@@ -1,0 +1,42 @@
+=== PRIMARY STANDALONE VERIFICATION OF w3a_spec.json ===
+  SHA-256: 474ea16dac2c7f47cf8c2fd0509686bc424685630cecdeb3993280f17890757b
+  [L2] start=1 (pop=1): no-blocker=OK, max_lo=0, max_hi=276 -> EXCLUDED
+  [L2] start=2 (pop=1): no-blocker=OK, max_lo=0, max_hi=276 -> EXCLUDED
+  [L2] start=3 (pop=2): no-blocker=OK, max_lo=104439, max_hi=0 -> EXCLUDED
+  [L2] start=4 (pop=1): no-blocker=OK, max_lo=0, max_hi=276 -> EXCLUDED
+  [L2] start=5 (pop=2): no-blocker=OK, max_lo=104439, max_hi=0 -> EXCLUDED
+  [L2] start=6 (pop=2): no-blocker=OK, max_lo=104439, max_hi=0 -> EXCLUDED
+  [L2] 807/19683 compatible triples; port-witness SCC invariant PASS
+  [L3] companion blocker_class=(1, 0, 1, 0) check PASS: 0 triples in pop=1 or pop=2
+  [L3] full-word synchronization PASS (0 unequal compatible length-32 macro triples)
+  [TOP] rooted closed-walk BFS PASS: reachable=[(0, False), (1, True), (2, True), (4, True), (7, False)], (0, True) unreachable
+  [DP] Computing exact inner polynomials (unpacked dict arithmetic)...
+  [DP] Exact physical dimension per macro edge: D = 35250
+  [DIAGNOSTIC fixed LaVerdi-L17c3 prices] spectral root in (2.229671089725, 2.229671089726], tilted ratios=[0.136491, 0.838948]
+  [BOOT rd 0] 2.000000000000 -> 2.229329838184 (round_root_hi<=2.229329838185, tails=[0.136599, 0.838891])
+  [BOOT rd 1] 2.229329838184 -> 2.229670656507 (round_root_hi<=2.229670656508, tails=[0.136491, 0.838948])
+  [BOOT rd 2] 2.229670656507 -> 2.229671139102 (round_root_hi<=2.229671139103, tails=[0.136491, 0.838948])
+  [BOOT rd 3] 2.229671139102 -> 2.229671139786 (round_root_hi<=2.229671139787, tails=[0.136491, 0.838948])
+  [BOOT rd 4] 2.229671139786 -> 2.229671139787 (round_root_hi<=2.229671139788, tails=[0.136491, 0.838948])
+  [BOOT rd 5] 2.229671139787 -> 2.229671139787 (round_root_hi<=2.229671139788, tails=[0.136491, 0.838948])
+
+=== RUNNING 16 TYPED ADVERSARIAL NEGATIVE CONTROLS ===
+  [REJECTED OK] C1: all-zero atom mask (L2 sync break) -> VerificationError: Level-2 FAIL: start=0 admits unequal full-compatible closed walk touching a blocker
+  [REJECTED OK] C2: inflated L2 start scores -> VerificationError: Level-2 FAIL: start=1 has max_lo=9 >= 3 and max_hi=309 >= 3
+  [REJECTED OK] C3: invalid blocker_class [1,0,1,1] -> VerificationError: Level-3 blocker_class FAIL: s0=0, pop=1, hit_axes=1
+  [REJECTED OK] C4: invalid blocker_class [0,0,0,0] -> VerificationError: Level-3 blocker_class FAIL: s0=0, pop=1, hit_axes=2
+  [REJECTED OK] C5: Level-3 port collides with Level-2 port -> VerificationError: Level-3 port (0, 0) collides with Level-2 port [(0, 0), (15, 0)]
+  [REJECTED OK] C6: duplicate atom mask (breaks injectivity) -> VerificationError: duplicate atom mask 35
+  [REJECTED OK] C7: invalid tilt parameter t = 1 -> VerificationError: Tilt parameter t must exceed 1, got 1
+  [REJECTED OK] C8: non-blocking atom type 0 marked as blocking -> VerificationError: Level-2 FAIL: start=1 admits unequal full-compatible closed walk touching a blocker
+  [REJECTED OK] C9: fractional macro port times (regression test) -> TypeError: ports[0][0] must be a strict int (not float): 0.5
+  [REJECTED OK] C10: fractional inner port times (regression test) -> TypeError: inner.ports[0][0] must be a strict int (not float): 0.5
+  [REJECTED OK] C11: boolean value in score array (regression test) -> TypeError: scores.lower[0] must be a strict int (not bool): True
+  [REJECTED OK] C12: inflated price witness violates Lu eq. (A.1) -> VerificationError: Lu eq. (A.1) inequality failed for b=144
+  [REJECTED OK] C13: omitted blocker_class fails headline target 2.229671139787 -> VerificationError: Advertised target not reached: got 2229670924853 < required 2229671139787
+  [REJECTED OK] C14: integer z=2 boundary witness for b=144 stays exact (regression test) -> VerificationError: Lu eq. (A.1) inequality failed for b=144
+  [REJECTED OK] C15: integer z=2 boundary witness for b=182 stays exact (regression test) -> VerificationError: Lu eq. (A.1) inequality failed for b=182
+  [REJECTED OK] C16: unproved replacement rates above Table 2 floors rejected (regression test) -> VerificationError: node_rates[144] eta=1 must lie in (0, Table2 floor 62687306261/200000000000]
+=== ALL 16 NEGATIVE CONTROLS REJECTED WITH EXPECTED REASONS ===
+
+PASS Lambda > 2.229671139787 from z=2 (Table 2 floors only, D=35250, all requested checks passed)

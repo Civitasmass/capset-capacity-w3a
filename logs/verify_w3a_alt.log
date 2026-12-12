@@ -1,0 +1,17 @@
+=== ALTERNATIVE INDEPENDENT VERIFICATION OF w3a_spec.json ===
+  SHA-256: 474ea16dac2c7f47cf8c2fd0509686bc424685630cecdeb3993280f17890757b
+  [ALT-L2] 64-case (S,F) DP PASS: 807 compatible triples, 6 mixed classes excluded
+  [ALT-L3] R^14/R^15 join sum=1: 1242 joinable pairs, 0 hitting blocker_class
+  [ALT-L3] R^14/R^15 join sum=2: 1242 joinable pairs, 0 hitting blocker_class
+  [ALT-DP] Computing algebraic-score module polynomials...
+  [ALT-DP] Admitted modules: 203118286312432177125046715189632905
+  [ALT-DP] Companion-blocker modules: 410795799706858365269318560164150
+  [ALT-DP] Unweighted macro cardinality matrix mod 10^9+7: [[386404775, 434050122], [616025615, 386404775]]
+  [ALT-BOOT rd 0] 2.000000000000 -> 2.229329838184 (tails=[0.136599, 0.838891])
+  [ALT-BOOT rd 1] 2.229329838184 -> 2.229670656507 (tails=[0.136491, 0.838948])
+  [ALT-BOOT rd 2] 2.229670656507 -> 2.229671139102 (tails=[0.136491, 0.838948])
+  [ALT-BOOT rd 3] 2.229671139102 -> 2.229671139786 (tails=[0.136491, 0.838948])
+  [ALT-BOOT rd 4] 2.229671139786 -> 2.229671139787 (tails=[0.136491, 0.838948])
+  [ALT-BOOT rd 5] 2.229671139787 -> 2.229671139787 (tails=[0.136491, 0.838948])
+
+ALT PASS Lambda > 2.229671139787 from z=2 (S=10^48, f=223/100, D=35250)
